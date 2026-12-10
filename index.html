@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Librería — Leer es vivir mil vidas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <a href="#" class="logo">Librería<span class="asterisco">*</span></a>
+
+    <nav class="menu">
+      <a href="#" class="activo">Inicio</a>
+      <a href="#catalogo">Catálogo</a>
+      <a href="#categorias">Categorías</a>
+      <a href="#catalogo">Novedades</a>
+      <a href="#nosotros">Nosotros</a>
+    </nav>
+
+    <div class="acciones">
+      <div class="usuario-caja" id="usuarioCaja">
+        <button class="avatar" id="btnUsuario" aria-label="Perfil">
+          <svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="12" r="10" fill="#F5C842"/><circle cx="9" cy="10" r="1.4" fill="#3A2A1A"/><circle cx="15" cy="10" r="1.4" fill="#3A2A1A"/><path d="M9 15c1 1.2 2 1.8 3 1.8s2-.6 3-1.8" stroke="#3A2A1A" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>
+        </button>
+        <div class="menu-usuario" id="menuUsuario">
+          <p class="menu-usuario-nombre" id="menuNombre">Invitado</p>
+          <button onclick="abrirHistorial()">Mis compras</button>
+          <button onclick="cerrarSesion()">Cerrar sesión</button>
+        </div>
+      </div>
+      <button class="btn btn-contorno" id="btnLogin" onclick="abrirAuth('login')">Iniciar sesión</button>
+      <button class="btn btn-relleno" id="btnRegistro" onclick="abrirAuth('registro')">Regístrate</button>
+      <button class="carrito" id="btnCarrito" aria-label="Carrito">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#3A2A1A" stroke-width="1.8"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12h11L21 7H6"/></svg>
+        <span class="contador" id="contador">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-texto">
+      <h1>Descubre tu<br>próxima historia</h1>
+      <p>Libros que inspiran, educan y hacen volar la imaginación.</p>
+      <a href="#catalogo" class="btn btn-relleno btn-grande">Explorar catálogo →</a>
+    </div>
+    <div class="hero-imagen">
+      <div class="libro-pastel rosa"><span>Pequeños<br>sueños<br>grandes</span></div>
+      <div class="libro-pastel lavanda"><span>El poder<br>de la<br>ciencia</span></div>
+      <div class="libro-pastel verde"><span>Historias<br>para<br>crecer</span></div>
+      <div class="libro-pastel amarillo"><span>Aventuras<br>sin<br>límites</span></div>
+      <div class="pato-grande">🦆</div>
+    </div>
+  </section>
+
+  <!-- BUSCADOR -->
+  <section class="buscador-seccion">
+    <div class="buscador">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#8A7A6A" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input type="text" id="busqueda" placeholder="Buscar por título, autor o tema">
+    </div>
+  </section>
+
+  <!-- CATEGORÍAS -->
+  <section class="categorias" id="categorias">
+    <button class="chip activo" data-categoria="todos">Todos</button>
+    <button class="chip" data-categoria="ficcion">Ficción</button>
+    <button class="chip" data-categoria="ciencia">Ciencia</button>
+    <button class="chip" data-categoria="infantil">Infantil</button>
+    <button class="chip" data-categoria="novedades">Novedades</button>
+  </section>
+
+  <!-- CATÁLOGO -->
+  <section class="catalogo" id="catalogo">
+    <div class="grid-libros" id="grid"></div>
+
+    <div class="estado-vacio" id="vacio" style="display:none;">
+      <div class="pato-vacio">🦆</div>
+      <h3>Aún no hay libros aquí</h3>
+      <p>Intenta con otra búsqueda o explora nuestras categorías.</p>
+      <button class="btn btn-contorno" onclick="verCategorias()">Ver categorías</button>
+    </div>
+  </section>
+
+  <!-- NOSOTROS -->
+  <section class="nosotros" id="nosotros">
+    <h2>Sobre nosotros</h2>
+    <p>En Librería creemos que leer es vivir mil vidas. Somos una plataforma de biblioteca digital y venta de libros en línea, pensada para familias con niños y jóvenes, y para adultos que quieren retomar el hábito de la lectura con una experiencia cálida y cercana.</p>
+  </section>
+
+  <!-- BOTÓN FLOTANTE -->
+  <button class="flotante" onclick="alert('Envíos a domicilio a todo México. Pedido mínimo: 1 libro.')">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="1.8"><path d="M1 4h13v12H1z"/><path d="M14 8h4l3 4v4h-7z"/><circle cx="5.5" cy="18.5" r="1.8"/><circle cx="17.5" cy="18.5" r="1.8"/></svg>
+    Envíos a domicilio
+  </button>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="logo">Librería<span class="asterisco">*</span></div>
+    <nav class="footer-links">
+      <a href="#nosotros">Sobre nosotros</a>
+      <a href="#">Contacto</a>
+      <a href="#">Política de privacidad</a>
+    </nav>
+    <p class="eslogan">Leer es vivir mil vidas <span class="asterisco">*</span></p>
+  </footer>
+
+  <!-- ===== MODAL: LOGIN / REGISTRO ===== -->
+  <div class="overlay" id="overlayAuth">
+    <div class="modal">
+      <button class="cerrar" onclick="cerrarAuth()">×</button>
+      <h2 id="authTitulo">Iniciar sesión</h2>
+      <p class="modal-sub" id="authSub">Bienvenido de vuelta a Librería.</p>
+
+      <form id="formAuth" onsubmit="enviarAuth(event)">
+        <div class="campo" id="campoNombre" style="display:none;">
+          <label>Nombre completo</label>
+          <input type="text" id="regNombre" placeholder="Tu nombre">
+        </div>
+        <div class="campo">
+          <label>Correo electrónico</label>
+          <input type="email" id="authEmail" placeholder="tucorreo@ejemplo.com" required>
+        </div>
+        <div class="campo">
+          <label>Contraseña</label>
+          <input type="password" id="authPass" placeholder="Mínimo 4 caracteres" required>
+        </div>
+        <p class="error" id="authError"></p>
+        <button type="submit" class="btn btn-relleno btn-bloque" id="authBoton">Entrar</button>
+      </form>
+
+      <p class="cambiar-modo">
+        <span id="authTextoCambio">¿No tienes cuenta?</span>
+        <a href="#" onclick="cambiarModoAuth(event)" id="authLinkCambio">Regístrate</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- ===== PANEL: CARRITO ===== -->
+  <div class="overlay" id="overlayCarrito">
+    <aside class="panel-lateral">
+      <div class="panel-header">
+        <h2>Tu carrito</h2>
+        <button class="cerrar" onclick="cerrarCarrito()">×</button>
+      </div>
+      <div class="panel-cuerpo" id="carritoCuerpo"></div>
+      <div class="panel-footer" id="carritoFooter"></div>
+    </aside>
+  </div>
+
+  <!-- ===== PANEL: HISTORIAL ===== -->
+  <div class="overlay" id="overlayHistorial">
+    <aside class="panel-lateral">
+      <div class="panel-header">
+        <h2>Mis compras</h2>
+        <button class="cerrar" onclick="cerrarHistorial()">×</button>
+      </div>
+      <div class="panel-cuerpo" id="historialCuerpo"></div>
+    </aside>
+  </div>
+
+  <!-- ===== MODAL: CONFIRMACIÓN DE COMPRA ===== -->
+  <div class="overlay" id="overlayCompra">
+    <div class="modal modal-centrado">
+      <div class="check">✓</div>
+      <h2>¡Compra realizada!</h2>
+      <p class="modal-sub" id="compraDetalle"></p>
+      <button class="btn btn-relleno btn-bloque" onclick="cerrarCompra()">Seguir explorando</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
